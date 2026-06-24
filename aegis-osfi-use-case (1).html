@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Scenario Analysis: Navigating the OSFI Compliance Cycle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #1a2942;
+            --gold: #d4a535;
+            --gold-dark: #b88d2c;
+            --cream: #faf8f3;
+            --grey: #6b7280;
+            --grey-light: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--navy);
+            background: var(--cream);
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Sticky Navigation */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-logo-aegis {
+            color: var(--navy);
+        }
+
+        .nav-logo-intel {
+            color: var(--gold);
+            margin-left: 0.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            color: var(--grey);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--navy) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--gold) !important;
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Header - Navy with Gold Accents */
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 3rem 4rem;
+            position: relative;
+        }
+
+        .header-badge {
+            background: rgba(212, 165, 53, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-aegis {
+            color: var(--white);
+        }
+
+        .logo-intel {
+            color: var(--gold);
+            margin-left: 0.3rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Content Sections */
+        .section {
+            background: var(--white);
+            padding: 4rem;
+            margin-bottom: 0;
+            border-bottom: 1px solid var(--grey-light);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 2.5rem 0 1.5rem 0;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--grey);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Institution Profile Card */
+        .profile-card {
+            background: var(--cream);
+            border: 1px solid var(--grey-light);
+            padding: 2.5rem;
+            border-radius: 2px;
+            margin: 2rem 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .profile-metric {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--gold);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Regulatory Context Box */
+        .context-box {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border-left: 4px solid var(--gold);
+        }
+
+        .context-box p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .context-box strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Assessment Matrix */
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .assessment-card {
+            background: var(--cream);
+            border: 1px solid var(--grey-light);
+            padding: 2rem;
+            border-radius: 2px;
+        }
+
+        .assessment-card h4 {
+            color: var(--gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .deficiency-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .deficiency-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--grey-light);
+            color: var(--grey);
+            font-size: 0.95rem;
+        }
+
+        .deficiency-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--grey-light);
+        }
+
+        .timeline-phase {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-phase::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 1px var(--grey-light);
+        }
+
+        .phase-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-title {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-content {
+            color: var(--grey);
+            font-size: 0.95rem;
+        }
+
+        .phase-deliverables {
+            list-style: none;
+            padding: 1rem 0 0 0;
+            margin: 0;
+        }
+
+        .phase-deliverables li {
+            padding: 0.4rem 0;
+            color: var(--grey);
+            font-size: 0.9rem;
+        }
+
+        .phase-deliverables li::before {
+            content: "→";
+            color: var(--gold);
+            font-weight: 700;
+            margin-right: 0.8rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            border: 1px solid var(--grey-light);
+        }
+
+        .comparison-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--grey-light);
+            color: var(--grey);
+            font-size: 0.95rem;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        .comparison-table .highlight {
+            background: rgba(212, 165, 53, 0.08);
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .comparison-table strong {
+            color: var(--navy);
+        }
+
+        /* Service Offerings Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .service-card {
+            background: var(--cream);
+            border: 1px solid var(--grey-light);
+            padding: 2rem;
+            border-radius: 2px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .service-card h4 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            color: var(--grey);
+            font-size: 0.9rem;
+        }
+
+        .service-card li::before {
+            content: "•";
+            color: var(--gold);
+            font-weight: 700;
+            margin-right: 0.8rem;
+        }
+
+        /* Investment Analysis */
+        .investment-box {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border-radius: 2px;
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .investment-column h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .investment-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .investment-column li {
+            padding: 0.6rem 0;
+            color: var(--grey);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--grey-light);
+        }
+
+        .investment-column li:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+
+        .roi-summary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .roi-summary span {
+            color: var(--gold);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--navy);
+            color: var(--white);
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 1rem 3rem;
+            border-radius: 2px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .contact-info {
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-light);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 4rem;
+            font-size: 0.9rem;
+        }
+
+        footer h4 {
+            color: var(--gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            header, .section, .cta-section, footer {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .profile-grid, .assessment-grid, .services-grid, .investment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="nav-logo-aegis">AEGIS</span><span class="nav-logo-intel">INTEL</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#regulatory">Regulatory Context</a></li>
+                <li><a href="#scenario">Scenario</a></li>
+                <li><a href="#assessment">Assessment</a></li>
+                <li><a href="#approach">Our Approach</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#investment">Investment</a></li>
+                <li><a href="#contact" class="nav-cta">Request Brief</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="header-badge">Alberta HQ • Serving the Whole of Canada</div>
+            <div class="logo">
+                <span class="logo-aegis">AEGIS</span><span class="logo-intel">INTEL</span>
+            </div>
+            <h1>Strategic Scenario Analysis:<br>Navigating the OSFI Compliance Cycle</h1>
+            <p class="subtitle">A comprehensive framework for regional financial institutions transitioning from regulatory deficiency to audit-ready compliance under Guidelines B-13 and B-10</p>
+        </header>
+
+        <!-- REGULATORY CONTEXT -->
+        <div class="section" id="regulatory">
+            <div class="section-label">Regulatory Landscape</div>
+            <h2>The Enforcement Paradigm Shift</h2>
+            
+            <div class="context-box">
+                <p><strong>January 1, 2024:</strong> The Office of the Superintendent of Financial Institutions (OSFI) transitioned Guideline B-13 (Technology and Cyber Risk Management) from awareness to active enforcement.</p>
+                <p><strong>May 1, 2024:</strong> Guideline B-10 (Third-Party Risk Management) became fully enforceable across all federally regulated financial institutions (FRFIs).</p>
+                <p style="margin-top: 1.5rem; margin-bottom: 0;">This shift represents a fundamental change in regulatory oversight. OSFI now conducts compliance audits, issues formal findings, requires remediation plans with defined timelines, and levies penalties for material non-compliance.</p>
+            </div>
+
+            <p>For regional banks, credit unions, and trust companies, this transition creates an existential compliance challenge. Unlike major chartered banks with dedicated compliance teams and substantial technology budgets, regional institutions must achieve identical regulatory standards with significantly constrained resources.</p>
+        </div>
+
+        <!-- INSTITUTION PROFILE -->
+        <div class="section" id="scenario">
+            <div class="section-label">Scenario Parameters</div>
+            <h2>Institution Profile</h2>
+            
+            <div class="profile-card">
+                <h4 style="color: var(--navy); margin-bottom: 1.5rem;">Northern Horizon Credit Union (Representative Case Study)</h4>
+                <p style="color: var(--grey);"><strong>Type:</strong> Regional credit union serving Northern Ontario and Manitoba<br>
+                <strong>Established:</strong> 1978 (46 years of continuous operation)<br>
+                <strong>Service Area:</strong> 23 physical branches + digital banking platform</p>
+
+                <div class="profile-grid">
+                    <div class="profile-metric">
+                        <span class="metric-value">$2.3B</span>
+                        <span class="metric-label">Assets Under Management</span>
+                    </div>
+                    <div class="profile-metric">
+                        <span class="metric-value">85,000</span>
+                        <span class="metric-label">Member Customers</span>
+                    </div>
+                    <div class="profile-metric">
+                        <span class="metric-value">340</span>
+                        <span class="metric-label">Total Employees</span>
+                    </div>
+                </div>
+
+                <div class="profile-grid" style="margin-top: 2rem;">
+                    <div class="profile-metric">
+                        <span class="metric-value">3</span>
+                        <span class="metric-label">IT Staff Members</span>
+                    </div>
+                    <div class="profile-metric">
+                        <span class="metric-value">0</span>
+                        <span class="metric-label">Dedicated CISO</span>
+                    </div>
+                    <div class="profile-metric">
+                        <span class="metric-value">47</span>
+                        <span class="metric-label">Third-Party Vendors</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INITIAL ASSESSMENT -->
+        <div class="section" id="assessment">
+            <div class="section-label">Initial State Assessment</div>
+            <h2>Regulatory Gap Analysis</h2>
+            
+            <p><strong>March 2024:</strong> OSFI conducted a preliminary compliance assessment resulting in a formal finding of material deficiencies. The institution received 90 days to submit a comprehensive remediation plan.</p>
+
+            <div class="profile-card" style="border-left: 4px solid var(--gold);">
+                <h4 style="color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 1rem;">Overall Compliance Score</h4>
+                <div style="font-size: 3rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">23%</div>
+                <p style="color: var(--grey); margin-bottom: 0; font-size: 0.95rem;">Critical deficiencies across both B-13 and B-10 frameworks</p>
+            </div>
+
+            <div class="assessment-grid">
+                <div class="assessment-card">
+                    <h4>B-13 Critical Deficiencies</h4>
+                    <ul class="deficiency-list">
+                        <li>No designated Chief Information Security Officer (CISO)</li>
+                        <li>Absence of comprehensive technology asset inventory</li>
+                        <li>No formal Software Development Lifecycle (SDLC) framework</li>
+                        <li>Untested disaster recovery and business continuity plans</li>
+                        <li>No Security Information and Event Management (SIEM) system</li>
+                        <li>Inadequate incident response capabilities and playbooks</li>
+                        <li>Multi-factor authentication (MFA) not implemented</li>
+                    </ul>
+                </div>
+
+                <div class="assessment-card">
+                    <h4>B-10 Critical Deficiencies</h4>
+                    <ul class="deficiency-list">
+                        <li>Incomplete vendor inventory across business units</li>
+                        <li>No risk-based vendor classification methodology</li>
+                        <li>Inadequate contractual provisions in vendor agreements</li>
+                        <li>Absence of ongoing vendor monitoring program</li>
+                        <li>No visibility into fourth-party (subcontractor) relationships</li>
+                        <li>Vendor exit and transition plans not documented</li>
+                        <li>Concentration risk analysis not performed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Conventional Remediation Pathway</h3>
+            <p>Building compliance capabilities in-house would require substantial organizational investment:</p>
+
+            <table class="comparison-table">
+                <tr>
+                    <td><strong>Estimated Timeline</strong></td>
+                    <td>18-24 months to achieve baseline compliance</td>
+                </tr>
+                <tr>
+                    <td><strong>Personnel Requirements</strong></td>
+                    <td>6-8 new permanent positions (CISO, SOC analysts, risk managers, compliance officers)</td>
+                </tr>
+                <tr>
+                    <td><strong>Technology Investment</strong></td>
+                    <td>$400,000-$800,000 (SIEM, SOAR, PAM, DLP, TPRM platform, DR infrastructure)</td>
+                </tr>
+                <tr>
+                    <td><strong>Total First-Year Cost</strong></td>
+                    <td><strong>$1.8M - $2.5M</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Risk Profile</strong></td>
+                    <td>High implementation risk due to limited institutional experience with regulatory frameworks</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- STRATEGIC INTERVENTION -->
+        <div class="section" id="approach">
+            <div class="section-label">Strategic Advisory Framework</div>
+            <h2>The Aegis Intel Approach</h2>
+            
+            <p>Aegis Intel Advisory specializes in accelerated compliance transformation for regional Canadian financial institutions. Our methodology compresses conventional 18-24 month compliance cycles into structured 12-month engagements through proven frameworks, strategic vendor partnerships, and knowledge transfer protocols.</p>
+
+            <h3>12-Month Compliance Transformation Timeline</h3>
+
+            <div class="timeline">
+                <div class="timeline-phase">
+                    <div class="phase-label">Phase 1: Months 1-2</div>
+                    <div class="phase-title">Rapid Assessment & Strategic Roadmap</div>
+                    <div class="phase-content">
+                        <p>Comprehensive gap analysis across B-13 (17 principles) and B-10 (11 principles) with risk-based prioritization matrix. Development of detailed remediation roadmap with timeline, resource allocation, and interim milestones.</p>
+                        <ul class="phase-deliverables">
+                            <li>90-day remediation plan submitted to OSFI (regulatory timeline extension secured)</li>
+                            <li>Risk-prioritized compliance roadmap with 12-month execution timeline</li>
+                            <li>Resource requirements analysis and vendor selection framework</li>
+                            <li>Quick-win identification for immediate compliance gains</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-label">Phase 2: Months 3-4</div>
+                    <div class="phase-title">Foundation & Quick Wins</div>
+                    <div class="phase-content">
+                        <p>Appointment of Virtual CISO (vCISO) for interim executive leadership. Implementation of foundational controls with immediate regulatory impact. Completion of critical asset and vendor inventories.</p>
+                        <ul class="phase-deliverables">
+                            <li>vCISO appointed with direct C-suite reporting relationship</li>
+                            <li>Technology asset inventory completed (automated discovery methodology)</li>
+                            <li>Multi-factor authentication (MFA) deployed across remote access</li>
+                            <li>Vendor inventory completed with initial risk classifications</li>
+                            <li>Cloud-based SIEM selected and deployed (vendor partner)</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--navy);">Compliance Progress: 23% → 42%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-label">Phase 3: Months 5-7</div>
+                    <div class="phase-title">Core Infrastructure Build</div>
+                    <div class="phase-content">
+                        <p>Establishment of operational security capabilities through strategic vendor partnerships. Implementation of core governance frameworks and operational processes.</p>
+                        <ul class="phase-deliverables">
+                            <li>24/7 Security Operations Center (SOC) operational (vetted partner vendor)</li>
+                            <li>Change management framework implemented (ServiceNow platform)</li>
+                            <li>Disaster recovery plan tested and validated (12 gaps identified and remediated)</li>
+                            <li>Third-party risk management (TPRM) platform deployed (OneTrust)</li>
+                            <li>Critical vendor contracts renegotiated (8 vendors, enhanced terms)</li>
+                            <li>Incident response playbooks developed and tabletop exercise conducted</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--navy);">Compliance Progress: 42% → 67%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-label">Phase 4: Months 8-10</div>
+                    <div class="phase-title">Advanced Capabilities & Optimization</div>
+                    <div class="phase-content">
+                        <p>Development of sophisticated security and risk management capabilities. Implementation of continuous monitoring and testing protocols.</p>
+                        <ul class="phase-deliverables">
+                            <li>Software Development Lifecycle (SDLC) framework with integrated security gates</li>
+                            <li>Penetration testing completed (all findings remediated)</li>
+                            <li>Data Loss Prevention (DLP) solution deployed</li>
+                            <li>Due diligence assessments completed (all critical and high-risk vendors)</li>
+                            <li>Vendor exit plans documented with tested migration procedures</li>
+                            <li>Continuous vendor monitoring dashboard operational</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--navy);">Compliance Progress: 67% → 84%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-label">Phase 5: Months 11-12</div>
+                    <div class="phase-title">Sustainability & Knowledge Transfer</div>
+                    <div class="phase-content">
+                        <p>Transition from consultant-led to institution-led compliance program. Establishment of sustainable governance structures and continuous improvement processes.</p>
+                        <ul class="phase-deliverables">
+                            <li>Second disaster recovery test conducted (95% success rate)</li>
+                            <li>Internal staff training programs completed (technical and governance tracks)</li>
+                            <li>Permanent CISO recruited and onboarded (Aegis-assisted search)</li>
+                            <li>Governance committees established with documented procedures</li>
+                            <li>Self-sustaining compliance program operational</li>
+                            <li>OSFI follow-up assessment preparation</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--navy);">Compliance Progress: 84% → 91%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-phase">
+                    <div class="phase-label">Month 13</div>
+                    <div class="phase-title">OSFI Validation</div>
+                    <div class="phase-content">
+                        <p style="font-weight: 600; color: var(--navy); margin-bottom: 0;">OSFI Follow-Up Assessment Result: "Substantial compliance achieved with satisfactory remediation of material deficiencies. Remaining gaps documented with acceptable remediation timeline. Status elevated from 'Critical deficiencies' to 'Satisfactory with observations.' No enforcement actions required."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERVICE DELIVERY MODEL -->
+        <div class="section" id="services">
+            <div class="section-label">Service Delivery Framework</div>
+            <h2>Aegis Intel Advisory Capabilities</h2>
+
+            <p>Our engagement model focuses on strategic advisory, implementation guidance, and knowledge transfer—not operational service delivery. We position regional institutions for sustainable compliance through expert consulting and vetted vendor partnerships.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4>Virtual CISO Services</h4>
+                    <ul>
+                        <li>Fractional executive security leadership</li>
+                        <li>Board and executive reporting protocols</li>
+                        <li>Technology and cyber risk strategy development</li>
+                        <li>Regulatory liaison and OSFI communication</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Compliance Gap Assessment</h4>
+                    <ul>
+                        <li>B-13 compliance audit (17 principles)</li>
+                        <li>B-10 compliance audit (11 principles)</li>
+                        <li>Risk-prioritized remediation roadmap</li>
+                        <li>OSFI submission support and timeline negotiation</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Implementation Architecture</h4>
+                    <ul>
+                        <li>Technology architecture design and validation</li>
+                        <li>Vendor selection and RFP development</li>
+                        <li>Policy and procedure framework development</li>
+                        <li>Process design and operational integration</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Vendor Ecosystem Management</h4>
+                    <ul>
+                        <li>Security operations (SOC) vendor selection and oversight</li>
+                        <li>SIEM platform evaluation and deployment guidance</li>
+                        <li>Third-party risk management (TPRM) tool selection</li>
+                        <li>Service level agreement (SLA) negotiation support</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Third-Party Risk Program</h4>
+                    <ul>
+                        <li>Vendor inventory and risk classification methodology</li>
+                        <li>Due diligence framework and assessment protocols</li>
+                        <li>Contract review and term negotiation guidance</li>
+                        <li>Continuous monitoring program design</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Knowledge Transfer & Enablement</h4>
+                    <ul>
+                        <li>Staff cybersecurity awareness programs</li>
+                        <li>Technical team upskilling and certification paths</li>
+                        <li>Executive education and governance training</li>
+                        <li>Comprehensive documentation and operational runbooks</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Regulatory Compliance Support</h4>
+                    <ul>
+                        <li>OSFI audit preparation and documentation</li>
+                        <li>Evidence collection and compliance artifact development</li>
+                        <li>Remediation plan development and tracking</li>
+                        <li>Ongoing compliance monitoring framework</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>Continuous Improvement Program</h4>
+                    <ul>
+                        <li>Quarterly maturity assessments and gap analysis</li>
+                        <li>Emerging threat landscape briefings</li>
+                        <li>Technology and process optimization recommendations</li>
+                        <li>Strategic advisory and roadmap updates</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="context-box">
+                <h4 style="color: var(--gold); margin-bottom: 1rem;">Service Delivery Clarification</h4>
+                <p><strong>What Aegis Intel Provides:</strong> Strategic consulting, implementation guidance, vendor selection expertise, and knowledge transfer to build sustainable internal capabilities.</p>
+                <p style="margin-bottom: 0;"><strong>What Aegis Intel Does Not Provide:</strong> Managed security operations (SOC/NOC), ongoing monitoring services, or operational infrastructure. We connect institutions with vetted operational partners and ensure successful service delivery through oversight and quality assurance.</p>
+            </div>
+        </div>
+
+        <!-- INVESTMENT ANALYSIS -->
+        <div class="section" id="investment">
+            <div class="section-label">Financial Analysis</div>
+            <h2>Investment Comparison: Build vs. Advisory-Led Approach</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Approach</th>
+                        <th>In-House Build</th>
+                        <th>Big Four Consulting</th>
+                        <th>Aegis Intel Advisory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Implementation Timeline</strong></td>
+                        <td>18-24 months</td>
+                        <td>12-18 months</td>
+                        <td class="highlight">12 months</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total First-Year Investment</strong></td>
+                        <td>$1.8M - $2.5M</td>
+                        <td>$1.2M - $1.8M</td>
+                        <td class="highlight">$580,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Permanent Headcount</strong></td>
+                        <td>6-8 new positions</td>
+                        <td>2-3 new positions</td>
+                        <td class="highlight">1-2 positions (CISO + analyst)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OSFI Regulatory Expertise</strong></td>
+                        <td>Learning curve required</td>
+                        <td>Generalist knowledge</td>
+                        <td class="highlight">Specialized Canadian regulatory focus</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Knowledge Transfer</strong></td>
+                        <td>Internal development</td>
+                        <td>Limited transfer protocols</td>
+                        <td class="highlight">Comprehensive enablement program</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Implementation Risk</strong></td>
+                        <td>High (no prior experience)</td>
+                        <td>Medium (generic methodology)</td>
+                        <td class="highlight">Low (proven frameworks)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="investment-box">
+                <h3 style="color: var(--navy); margin-bottom: 2rem;">Detailed Investment Breakdown</h3>
+                
+                <div class="investment-grid">
+                    <div class="investment-column">
+                        <h4>Aegis Intel Advisory Investment</h4>
+                        <ul>
+                            <li>Professional consulting fees: $320,000</li>
+                            <li>Technology platform licenses: $95,000</li>
+                            <li>Training and enablement: $25,000</li>
+                            <li>Permanent CISO hire (salary + benefits): $140,000</li>
+                            <li><strong>Total Investment: $580,000</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="investment-column">
+                        <h4>Value Creation Analysis</h4>
+                        <ul>
+                            <li>Avoided OSFI enforcement penalties: $2M+ (estimated)</li>
+                            <li>Avoided permanent headcount (5-7 positions): $600K annually</li>
+                            <li>Accelerated compliance timeline: 6-12 months saved</li>
+                            <li>Risk mitigation: Potential data breach prevention</li>
+                            <li><strong>Net Value Creation: $2M+ (Year 1)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="roi-summary">
+                    First-Year ROI: <span>350%+</span> | Ongoing Annual Savings: <span>$400,000+</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section" id="contact">
+            <h2>Strategic Engagement Inquiry</h2>
+            <p>Aegis Intel Advisory partners with regional Canadian financial institutions to navigate complex regulatory requirements with institutional-grade expertise and proven methodologies.</p>
+            <p style="margin-bottom: 3rem;">Our structured approach accelerates compliance timelines while building sustainable internal capabilities through comprehensive knowledge transfer.</p>
+
+            <a href="mailto:briefing@aegisintel.ca" class="cta-button">Request Executive Brief</a>
+
+            <div class="contact-info">
+                <p><strong style="color: var(--white);">Aegis Intel Advisory</strong></p>
+                <p>Canadian Regulatory Compliance & Cybersecurity Consulting</p>
+                <p>📧 <a href="mailto:briefing@aegisintel.ca">briefing@aegisintel.ca</a></p>
+                <p>🌐 <a href="https://www.aegisintel.ca">www.aegisintel.ca</a></p>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <h4>About Aegis Intel Advisory</h4>
+            <p>Aegis Intel Advisory is a Canadian cybersecurity and regulatory compliance consulting firm specializing in OSFI Guidelines B-13 and B-10 advisory services for regional financial institutions.</p>
+            <p style="margin-bottom: 1.5rem;">Our practice focuses on strategic consulting, implementation architecture, and knowledge transfer—enabling regional banks, credit unions, and trust companies to achieve regulatory compliance without enterprise-scale budgets or timelines.</p>
+            <p><strong>Service Focus:</strong> Virtual CISO services, compliance gap assessments, remediation roadmaps, vendor selection advisory, policy development, and comprehensive team enablement.</p>
+            <p style="margin-bottom: 0;"><strong>Service Exclusions:</strong> We do not provide managed security operations (SOC/NOC) or ongoing monitoring services. Instead, we connect institutions with vetted operational partners and ensure quality service delivery through oversight and governance frameworks.</p>
+        </footer>
+    </div>
+</body>
+</html>
